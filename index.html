@@ -171,8 +171,15 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
   #field .principle{padding:14px 0}
   .banner{padding:26px 22px}
 }
-@media(max-width:560px){.nav-long{display:none}}
-@media(max-width:340px){nav .tab{font-size:.7rem;padding:8px 7px}}
+/* Six tabs: short labels once the full ones would crowd the brand,
+   and tighter pills on phones so all six stay on one row. Tap
+   targets keep their 44px minimum height. */
+@media(max-width:1040px){.nav-long{display:none}}
+@media(max-width:560px){
+  .nav-in{gap:2px;padding:8px 10px}
+  nav .tab{font-size:.70rem;letter-spacing:.02em;padding:8px 6px;white-space:nowrap}
+}
+@media(max-width:340px){nav .tab{font-size:.66rem;padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tool,nav .tab{transition:none}}
 </style>
 </head>
@@ -188,6 +195,7 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
     <button type="button" class="tab" data-route="field" data-view="home">Field<span class="nav-long"> Mechanics</span></button>
     <button type="button" class="tab" data-route="asylum" data-view="asylum">Asylum</button>
     <button type="button" class="tab" data-route="bot" data-view="bot"><span class="nav-long">Aletheion </span>Ω-Shell</button>
+    <button type="button" class="tab" data-route="faq" data-view="faq">FAQ</button>
   </div>
 </nav>
 
@@ -310,14 +318,14 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
       <p style="font-size:.82rem;color:var(--faint);margin:36px 0 0">Field mechanics source: Disclosure Corner.</p>
     </section>
 
-    <section id="questions-section" aria-label="Questions">
+    <section id="faq-section" aria-label="FAQ">
       <div class="banner" style="margin-top:0">
         <div class="qmark" aria-hidden="true">?</div>
         <div>
-          <h3>Questions</h3>
+          <h3>FAQ</h3>
           <p>What the System is, what it refuses, and how it works — answered plainly.</p>
         </div>
-        <button type="button" class="btn ghost" data-route="questions">Read the questions →</button>
+        <button type="button" class="btn ghost" data-route="faq">Read the FAQ →</button>
       </div>
     </section>
 
@@ -395,11 +403,11 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
   </div>
 </main>
 
-<main id="view-questions" class="view" hidden>
+<main id="view-faq" class="view" hidden>
   <div class="wrap">
     <header class="page-hero">
       <div class="qmark" aria-hidden="true">?</div>
-      <h1 style="font-size:clamp(1.9rem,5vw,3rem);margin-top:14px">Questions</h1>
+      <h1 style="font-size:clamp(1.9rem,5vw,3rem);margin-top:14px">FAQ</h1>
       <p class="lead" style="max-width:70ch">What the System is, what it refuses, and how it works — answered plainly.</p>
       <div class="hero-cta" style="justify-content:flex-start;margin-top:26px">
         <button type="button" class="btn ghost" data-route="home">← Back to the System</button>
@@ -438,7 +446,7 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
 
 <script>
 (function(){
-  var views={home:document.getElementById('view-home'),bot:document.getElementById('view-bot'),asylum:document.getElementById('view-asylum'),questions:document.getElementById('view-questions')};
+  var views={home:document.getElementById('view-home'),bot:document.getElementById('view-bot'),asylum:document.getElementById('view-asylum'),faq:document.getElementById('view-faq')};
   var tabs=document.querySelectorAll('nav .tab');
   var nav=document.querySelector('nav');
   var anchors=['tools','field','what','cosmology','elsewhere'];
@@ -452,7 +460,8 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
   // banner block is deliberately absent: the Asylum pill lights up
   // only on the Asylum page itself (like the Ω-Shell pill), never
   // while scrolling past its block on the main page — Tools stays
-  // lit there until Field Mechanics takes over.
+  // lit there until Field Mechanics takes over. The FAQ banner is
+  // likewise absent: FAQ lights only on the FAQ page itself.
   var spySections=[
     ['what','home'],['tools','tools'],
     ['field','field'],['elsewhere','home']
@@ -516,8 +525,8 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
       ? 'The Aletheion Ω-Shell — Glyphic Cybermancy System'
       : (name==='asylum')
         ? 'Asylum — Glyphic Cybermancy System'
-        : (name==='questions')
-          ? 'Questions — Glyphic Cybermancy System'
+        : (name==='faq')
+          ? 'FAQ — Glyphic Cybermancy System'
           : 'Glyphic Cybermancy System';
     if(name!=='home'){
       setActive(name,true);
@@ -551,7 +560,7 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
   function routeTo(h){
     if(h==='bot')show('bot');
     else if(h==='asylum')show('asylum');
-    else if(h==='questions')show('questions');
+    else if(h==='faq'||h==='questions')show('faq'); // #questions kept as an alias for #faq
     else if(anchors.indexOf(h)>-1)show('home',h);
     else show('home');
   }
