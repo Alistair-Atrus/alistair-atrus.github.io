@@ -95,7 +95,7 @@ h2 .g{color:var(--cyan);font-family:"Spectral",serif}
 p{max-width:72ch}
 .muted{color:var(--muted)}
 .lead{font-size:1.12rem;font-weight:300;color:#dde1ec}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 10px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:30px 0 10px}
 .tool{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);
   border-radius:16px;padding:28px 24px 24px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .tool:hover{border-color:var(--gold);transform:translateY(-3px)}
@@ -240,7 +240,7 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
     <section id="tools" class="page-section">
       <h2>The Tools</h2>
       <div class="rule"></div>
-      <p class="muted">Three working instruments of the System, each live and open. Scry the field, or build the geometry.</p>
+      <p class="muted">Four working instruments of the System, each live and open. Scry the field, build the geometry, or read the sky.</p>
       <div class="tools">
         <a class="tool" href="https://alistair-atrus.github.io/The-GCS-Quantum-Scrying-Orb/" target="_blank" rel="noopener">
           <div class="kind">Scrying · Live QRNG</div>
@@ -262,6 +262,13 @@ code{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.92em}
           <h3>GCS Decoder</h3>
           <p>Letters, numbers, and glyphs in one instrument. Decode a word into a collapse key and back — octave letters, totals with their reduction paths, and keys you can hear: every glyph is a note, playable as a melody and downloadable as WAV or MIDI.</p>
           <span class="go">Decode a key →</span>
+        </a>
+        <a class="tool" href="https://alistair-atrus.github.io/GCS-Celestial-Events/" target="_blank" rel="noopener">
+          <div class="kind">Ephemeris · Timing</div>
+          <div class="sig" aria-hidden="true">⍟</div>
+          <h3>Celestial Events</h3>
+          <p>The sky computed, not looked up. Solstices, eclipses, retrograde stations, and exact conjunctions in your timezone — tropical or sidereal — each moment read against its date's glyph path.</p>
+          <span class="go">Read the sky →</span>
         </a>
       </div>
       <div class="banner">
